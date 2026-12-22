@@ -1,0 +1,26 @@
+{
+  "name": "claude-3d-builds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial open-source text-to-CAD engine: an AI agent writes the part as code, you get a live 3D model plus STL, 3MF and STEP",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1",
+    "three": "^0.188.0"
+  },
+  "bin": {
+    "c3d": "bin/c3d.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "site": "node bin/c3d.mjs site",
+    "demo": "node bin/c3d.mjs serve examples/gears.js"
+  }
+}

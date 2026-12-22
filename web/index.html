@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D builds as code</title>
+<meta name="description" content="Open-source text-to-CAD: an AI agent writes the part as code, you get a live 3D model and files for your printer.">
+<style>
+:root { --paper: #eceae4; --card: #f8f7f3; --ink: #23262b; --soft: #6d7178; --line: #d3d0c7; --hot: #d4541f; --bad: #b3261e; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1b1d20; --card: #25282c; --ink: #ebe9e3; --soft: #9da1a8; --line: #3a3e44; --hot: #f0763f; --bad: #ff8a80; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template: "view panel" minmax(0, 1fr) / minmax(0, 1fr) 330px; background: var(--paper); color: var(--ink); font: 15px/1.45 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; }
+#view { grid-area: view; position: relative; min-width: 0; overflow: hidden; }
+canvas { display: block; touch-action: none; }
+#panel { grid-area: panel; background: var(--card); border-left: 1px solid var(--line); padding: 18px 18px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 21px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 13px; font-weight: 600; color: var(--soft); margin: 0 0 8px; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin-bottom: 12px; }
+output, .num { font-variant-numeric: tabular-nums; }
+input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--hot); margin: 0; height: 24px; }
+select, button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; min-height: 38px; }
+select { width: 100%; background: var(--card); }
+button { cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row button { flex: 1; }
+.main { background: var(--hot); border-color: var(--hot); color: #fff; }
+.part { display: grid; grid-template-columns: 14px 1fr auto; gap: 9px; align-items: center; width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 6px; }
+.part:hover { background: var(--paper); }
+.part i { width: 14px; height: 14px; border-radius: 3px; }
+.part[aria-pressed=false] { opacity: .42; }
+.part span:last-child { color: var(--soft); }
+#bar { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 14px; align-items: center; }
+#bar input { max-width: 380px; }
+#status { position: absolute; left: 16px; top: 16px; max-width: calc(100% - 32px); }
+#status:empty { display: none; }
+#status { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; }
+#status.bad { color: var(--bad); border-color: currentColor; white-space: pre-wrap; }
+#notes { margin: 0; padding-left: 18px; color: var(--soft); }
+#notes .bad { color: var(--bad); }
+#pick { border-top: 1px solid var(--line); padding-top: 14px; }
+#pick p { margin: 0 0 8px; }
+#top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--soft); }
+#top a { color: inherit; }
+#lang { min-height: 32px; padding: 3px 9px; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { body { grid-template: "view" 52dvh "panel" minmax(0, 1fr) / minmax(0, 1fr); } #panel { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main id="view"><div id="status" role="status"></div><div id="bar" hidden><button id="play" class="main"></button><input id="time" type="range" min="0" max="1" step="0.001" value="0"></div></main>
+<aside id="panel">
+  <div id="top"><a href="https://github.com/kazah4359-lgtm/Claude-3D-Builds">GitHub</a><button id="lang"></button></div>
+  <select id="models"></select>
+  <h1 id="title"></h1>
+  <section><h2 data-t="sizes"></h2><div id="params"></div></section>
+  <section><h2 data-t="parts"></h2><div id="parts"></div><label id="explodeBox"><span data-t="explode"></span><input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label></section>
+  <section id="checks"><h2 data-t="checks"></h2><ul id="notes"></ul></section>
+  <section><h2 data-t="download"></h2><div class="row" id="files"><button data-f="3mf" class="main">3MF</button><button data-f="stl">STL</button><button data-f="step">STEP</button></div></section>
+  <section id="pick"><p id="picked"></p><button id="copy" disabled></button></section>
+</aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>
