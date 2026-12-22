@@ -13,10 +13,10 @@ You write the part as a JS file in `models/`. The engine turns it into exact sol
 
 1. Say in one sentence what you will make. Ask only for a size it must fit that you cannot guess, such as the thing it holds. Otherwise choose sensible sizes and say which ones are guesses.
 2. Write `models/NAME.js`. Read `examples/phone-rack.js` for one part, or `examples/gears.js` for several parts that move.
-3. Build it: `node bin/c3d.mjs build models/NAME.js --picture out/NAME.png`. For a mechanism, add `--at 0.3` to see it part-way through its motion.
+3. Build it: `node bin/lepka-cad.mjs build models/NAME.js --picture out/NAME.png`. For a mechanism, add `--at 0.3` to see it part-way through its motion.
 4. **Read the picture**, every time. It shows an iso view, front, right side and top. The checks cannot see a wrong shape, a wall that is too thin, or a part that looks bad. Fix what you see and build again.
-5. When it prints `OK` and looks right, start the live page in the background: `node bin/c3d.mjs serve models/NAME.js`. Give the link. It reloads each time you save the file.
-6. If they want files: `node bin/c3d.mjs export models/NAME.js`. Use 3MF or STL to print, STEP for other CAD programs, and `--split` for one file per part.
+5. When it prints `OK` and looks right, start the live page in the background: `node bin/lepka-cad.mjs serve models/NAME.js`. Give the link. It reloads each time you save the file.
+6. If they want files: `node bin/lepka-cad.mjs export models/NAME.js`. Use 3MF or STL to print, STEP for other CAD programs, and `--split` for one file per part.
 
 The checks find open solids, parts that overlap (also at six moments of the motion), parts too big for the printer (`--bed 220x220x250`) and steep overhangs. They do not check strength. Never say that a part is safe or will hold a load. Say that nobody has printed or tested it yet.
 

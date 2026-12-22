@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const T = {
-  en: { sizes: 'Sizes', parts: 'Parts', explode: 'Pull apart', checks: 'Checks', download: 'Download', loading: 'Loading the geometry kernel…', building: 'Building…', fine: 'Every part is closed, fits a 220 × 220 mm printer and overlaps nothing.', play: 'Play', stop: 'Pause', hint: 'Click a spot on the model to ask Claude to change it.', at: (n, p) => `${n}, at ${p}`, copy: 'Copy the request', copied: 'Copied. Finish the sentence in Claude.', ask: (f, n, p) => `In ${f}, on the part "${n}" near the point (${p}) mm, change this: `, other: 'Русский' },
-  ru: { sizes: 'Размеры', parts: 'Детали', explode: 'Разобрать', checks: 'Проверка', download: 'Скачать', loading: 'Загружаю ядро геометрии…', building: 'Собираю…', fine: 'Все детали замкнуты, входят на стол 220 × 220 мм и не врезаются друг в друга.', play: 'Пуск', stop: 'Пауза', hint: 'Нажми на место в модели, чтобы попросить Claude его изменить.', at: (n, p) => `${n}, точка ${p}`, copy: 'Скопировать запрос', copied: 'Скопировано. Допиши фразу в Claude.', ask: (f, n, p) => `В файле ${f} у детали «${n}» возле точки (${p}) мм измени вот что: `, other: 'English' },
+  en: { sizes: 'Sizes', parts: 'Parts', explode: 'Pull apart', checks: 'Checks', download: 'Download', loading: 'Loading the geometry kernel…', building: 'Building…', fine: 'Every part is closed, fits a 220 × 220 mm printer and overlaps nothing.', play: 'Play', stop: 'Pause', hint: 'Click a spot on the model to ask Claude to change it.', at: (n, p) => `${n}, at ${p}`, copy: 'Copy the request', copied: 'Copied. Finish the sentence in Claude.', ask: (f, n, p) => `In ${f}, on the part "${n}" near the point (${p}) mm, change this: `, own: 'Each of these models is a short text file written by an AI agent. Describe your own part in words, and it will write one for you.', how: 'How to try it', licences: 'Licences', other: 'Русский' },
+  ru: { sizes: 'Размеры', parts: 'Детали', explode: 'Разобрать', checks: 'Проверка', download: 'Скачать', loading: 'Загружаю ядро геометрии…', building: 'Собираю…', fine: 'Все детали замкнуты, входят на стол 220 × 220 мм и не врезаются друг в друга.', play: 'Пуск', stop: 'Пауза', hint: 'Нажми на место в модели, чтобы попросить Claude его изменить.', at: (n, p) => `${n}, точка ${p}`, copy: 'Скопировать запрос', copied: 'Скопировано. Допиши фразу в Claude.', ask: (f, n, p) => `В файле ${f} у детали «${n}» возле точки (${p}) мм измени вот что: `, own: 'Каждая модель здесь это короткий текстовый файл, который написал ИИ-агент. Опиши словами свою деталь, и он напишет такой же для тебя.', how: 'Как попробовать', licences: 'Лицензии', other: 'English' },
 };
 const tr = (x) => (x && typeof x === 'object' ? x[lang] ?? x.en : x);
 const $ = (id) => document.getElementById(id);
@@ -118,7 +118,7 @@ function drawReport() {
 }
 
 function drawTitle() {
-  $('title').textContent = document.title = tr(state.title) ?? '';
+  const name = tr(state.title) ?? ''; $('title').textContent = name; document.title = `${name} · Lepka CAD`;
   [...$('models').options].forEach((o, i) => { o.textContent = tr(state.models[i].title); });
 }
 
@@ -176,7 +176,7 @@ $('files').onclick = async (e) => {
 
 paint();
 const { live, models } = await (await fetch('models.json')).json();
-state.models = models; $('models').replaceChildren(...models.map((m) => new Option(tr(m.title), m.file))); $('models').hidden = models.length < 2;
+state.models = models; $('models').replaceChildren(...models.map((m) => new Option(tr(m.title), m.file))); $('models').hidden = models.length < 2; $('own').hidden = live; $('pick').hidden = !live;
 const first = models.find((m) => m.file === decodeURIComponent(location.hash.slice(1)))?.file ?? models[0].file; $('models').value = first;
 if (live) new EventSource('events').onmessage = () => load(state.file, true);
 await load(first);

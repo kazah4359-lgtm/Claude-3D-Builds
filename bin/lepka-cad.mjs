@@ -3,13 +3,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-const HELP = `c3d: 3D parts written as code
+const HELP = `lepka-cad: 3D parts written as code
 
-  c3d build  model.js [--set key=value …] [--picture out.png] [--at 0.25] [--no-motion] [--json]
+  lepka-cad build  model.js [--set key=value …] [--picture out.png] [--at 0.25] [--no-motion] [--json]
              build, check and draw the model; exit code 1 if anything is wrong
-  c3d export model.js [--format stl,3mf,step] [--out dir] [--split] [--set key=value …]
-  c3d serve  model.js [--port 4173]     live page that reloads whenever the file is saved
-  c3d site   [--out dist]               static demo site with every model in examples/
+  lepka-cad export model.js [--format stl,3mf,step] [--out dir] [--split] [--set key=value …]
+  lepka-cad serve  model.js [--port 4173]     live page that reloads whenever the file is saved
+  lepka-cad site   [--out dist]               static demo site with every model in examples/
 
   --bed 220x220x250   printer size in mm`;
 

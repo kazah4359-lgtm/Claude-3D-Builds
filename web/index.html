@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D builds as code</title>
+<title>Lepka CAD</title>
 <meta name="description" content="Open-source text-to-CAD: an AI agent writes the part as code, you get a live 3D model and files for your printer.">
+<meta property="og:title" content="Lepka CAD">
+<meta property="og:description" content="Describe a part in words, get a live 3D model and files for your printer. Turn it, change the sizes, download STL, 3MF or STEP.">
+<meta property="og:image" content="https://kazah4359-lgtm.github.io/lepka-cad/preview.png">
+<meta property="og:url" content="https://kazah4359-lgtm.github.io/lepka-cad/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root { --paper: #eceae4; --card: #f8f7f3; --ink: #23262b; --soft: #6d7178; --line: #d3d0c7; --hot: #d4541f; --bad: #b3261e; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --paper: #1b1d20; --card: #25282c; --ink: #ebe9e3; --soft: #9da1a8; --line: #3a3e44; --hot: #f0763f; --bad: #ff8a80; color-scheme: dark; } }
@@ -42,8 +47,12 @@ button:disabled { opacity: .45; cursor: default; }
 #notes .bad { color: var(--bad); }
 #pick { border-top: 1px solid var(--line); padding-top: 14px; }
 #pick p { margin: 0 0 8px; }
-#top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--soft); }
+#top { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--soft); font-size: 14px; white-space: nowrap; }
 #top a { color: inherit; }
+#top strong { color: var(--ink); margin-right: auto; }
+#own { border-top: 1px solid var(--line); padding-top: 14px; }
+#own p { margin: 0 0 8px; }
+#own a { color: inherit; }
 #lang { min-height: 32px; padding: 3px 9px; }
 [hidden] { display: none !important; }
 @media (max-width: 760px) { body { grid-template: "view" 52dvh "panel" minmax(0, 1fr) / minmax(0, 1fr); } #panel { border-left: 0; border-top: 1px solid var(--line); } }
@@ -52,7 +61,7 @@ button:disabled { opacity: .45; cursor: default; }
 <body>
 <main id="view"><div id="status" role="status"></div><div id="bar" hidden><button id="play" class="main"></button><input id="time" type="range" min="0" max="1" step="0.001" value="0"></div></main>
 <aside id="panel">
-  <div id="top"><a href="https://github.com/kazah4359-lgtm/Claude-3D-Builds">GitHub</a><button id="lang"></button></div>
+  <div id="top"><strong>Lepka CAD</strong><a href="https://github.com/kazah4359-lgtm/lepka-cad">GitHub</a><a href="https://t.me/abuz_ai">Telegram</a><button id="lang"></button></div>
   <select id="models"></select>
   <h1 id="title"></h1>
   <section><h2 data-t="sizes"></h2><div id="params"></div></section>
@@ -60,6 +69,7 @@ button:disabled { opacity: .45; cursor: default; }
   <section id="checks"><h2 data-t="checks"></h2><ul id="notes"></ul></section>
   <section><h2 data-t="download"></h2><div class="row" id="files"><button data-f="3mf" class="main">3MF</button><button data-f="stl">STL</button><button data-f="step">STEP</button></div></section>
   <section id="pick"><p id="picked"></p><button id="copy" disabled></button></section>
+  <section id="own" hidden><p data-t="own"></p><a href="https://github.com/kazah4359-lgtm/lepka-cad" data-t="how"></a> · <a href="THIRD_PARTY.md" data-t="licences"></a></section>
 </aside>
 <script type="module" src="main.js"></script>
 </body>

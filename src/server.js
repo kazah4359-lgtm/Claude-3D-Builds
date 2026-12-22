@@ -46,6 +46,7 @@ export async function site(out) {
   await copyFile(wasmPath, path.join(out, 'replicad_single.wasm'));
   await copyFile(path.join(web, 'index.html'), path.join(out, 'index.html'));
   await copyFile(path.join(root, 'THIRD_PARTY.md'), path.join(out, 'THIRD_PARTY.md'));
+  await copyFile(path.join(root, 'docs', 'preview.png'), path.join(out, 'preview.png'));
   await writeFile(path.join(out, 'models.json'), JSON.stringify({ live: false, models }));
   console.log(`${files.length} models written to ${out}`);
 }

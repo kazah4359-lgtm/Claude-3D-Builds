@@ -1,9 +1,9 @@
 {
-  "name": "claude-3d-builds",
+  "name": "lepka-cad",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Unofficial open-source text-to-CAD engine: an AI agent writes the part as code, you get a live 3D model plus STL, 3MF and STEP",
+  "description": "Open-source text-to-CAD engine: an AI agent writes the part as code, you get a live 3D model plus STL, 3MF and STEP",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -16,11 +16,11 @@
     "three": "^0.188.0"
   },
   "bin": {
-    "c3d": "bin/c3d.mjs"
+    "lepka-cad": "bin/lepka-cad.mjs"
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
-    "site": "node bin/c3d.mjs site",
-    "demo": "node bin/c3d.mjs serve examples/gears.js"
+    "site": "node bin/lepka-cad.mjs site",
+    "demo": "node bin/lepka-cad.mjs serve examples/gears.js"
   }
 }

@@ -1,10 +1,12 @@
-# Claude 3D Builds
+# Lepka CAD
 
 **Describe a part. Your AI agent writes it as code. You get a live 3D model and files for your printer.**
 
+**[Open the live demo](https://kazah4359-lgtm.github.io/lepka-cad/)**: nothing to install.
+
 [Русский](#по-русски) · [Telegram](https://t.me/abuz_ai) · [YouTube](https://www.youtube.com/@tropoklad)
 
-> Unofficial, independent project. It is not made, endorsed or supported by Anthropic, and it contains none of Anthropic's code. For the official product, see [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds).
+> For characters, scenes and animation, see its sister engine, [Lepka 3D](https://github.com/kazah4359-lgtm/lepka3d). Both are independent projects, not made or endorsed by Anthropic.
 
 ![Two gears turning in the live viewer, with sliders for their sizes](docs/gears.gif)
 
@@ -13,8 +15,8 @@
 You need [Node.js](https://nodejs.org) 22 or later.
 
 ```bash
-git clone https://github.com/kazah4359-lgtm/Claude-3D-Builds
-cd Claude-3D-Builds
+git clone https://github.com/kazah4359-lgtm/lepka-cad
+cd lepka-cad
 npm install
 npm run demo
 ```
@@ -46,9 +48,9 @@ The skill in `.claude/skills/build-3d` tells Claude how to use the engine. Any a
 ## Commands
 
 ```bash
-node bin/c3d.mjs build  examples/gears.js --picture out/gears.png --at 0.3
-node bin/c3d.mjs export examples/phone-rack.js --set phones=8 --format 3mf,step
-node bin/c3d.mjs serve  examples/phone-rack.js
+node bin/lepka-cad.mjs build  examples/gears.js --picture out/gears.png --at 0.3
+node bin/lepka-cad.mjs export examples/phone-rack.js --set phones=8 --format 3mf,step
+node bin/lepka-cad.mjs serve  examples/phone-rack.js
 ```
 
 `build` exits with code 1 if it finds a problem, so an agent or a CI job can rely on it.
@@ -56,7 +58,7 @@ node bin/c3d.mjs serve  examples/phone-rack.js
 ## Limits
 
 - It does not check strength, heat or safety. Look at a part, and test it, before you rely on it.
-- It is made for mechanical shapes. For characters, fur or film renders, use Blender.
+- It is made for mechanical shapes. For characters and scenes, use [Lepka 3D](https://github.com/kazah4359-lgtm/lepka3d); for fur or film renders, Blender.
 - It does not find walls that are too thin. Look at the picture.
 - A model file is a program that runs on your computer. Open only those you trust.
 - Weapons are out of scope, replicas and props included.
@@ -65,13 +67,15 @@ node bin/c3d.mjs serve  examples/phone-rack.js
 
 **Описываешь деталь словами, ИИ-агент пишет её кодом, ты получаешь живую 3D-модель и файлы для принтера.**
 
-Неофициальный независимый проект. К Anthropic отношения не имеет, их кода внутри нет.
+**[Открыть живое демо](https://kazah4359-lgtm.github.io/lepka-cad/)**, ставить ничего не нужно.
+
+Для персонажей, сцен и анимации есть второй движок, [Lepka 3D](https://github.com/kazah4359-lgtm/lepka3d). Оба проекта независимые, к Anthropic отношения не имеют.
 
 Нужен [Node.js](https://nodejs.org) 22 или новее.
 
 ```bash
-git clone https://github.com/kazah4359-lgtm/Claude-3D-Builds
-cd Claude-3D-Builds
+git clone https://github.com/kazah4359-lgtm/lepka-cad
+cd lepka-cad
 npm install
 npm run demo
 ```
@@ -84,7 +88,7 @@ npm run demo
 - **Живая страница:** ползунки, движение механизма, разбор на части. Нажми на место в модели и скопируй запрос для агента.
 - **Файлы:** 3MF, STL и STEP.
 
-Чего нет: расчёта прочности и проверки тонких стенок. Для персонажей, шерсти и кино бери Blender. Модель это программа, которая выполняется на твоём компьютере, поэтому чужие файлы открывай, только если доверяешь автору.
+Чего нет: расчёта прочности и проверки тонких стенок. Для персонажей бери [Lepka 3D](https://github.com/kazah4359-lgtm/lepka3d), для шерсти и кино Blender. Модель это программа, которая выполняется на твоём компьютере, поэтому чужие файлы открывай, только если доверяешь автору.
 
 ## Licence
 
