@@ -19,7 +19,7 @@
     "c3d": "bin/c3d.mjs"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "site": "node bin/c3d.mjs site",
     "demo": "node bin/c3d.mjs serve examples/gears.js"
   }
